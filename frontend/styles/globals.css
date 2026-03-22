@@ -1,0 +1,173 @@
+/* ─── Google Fonts are loaded via <link> in app/layout.tsx ─── */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties (font vars set by Next.js font loader) ── */
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-cabinet:  'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-jetbrains:'JetBrains Mono', Menlo, monospace;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: var(--font-cabinet);
+    @apply bg-cream-100 text-ink-800 leading-relaxed;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-playfair);
+    @apply tracking-tight;
+  }
+
+  ::selection { @apply bg-navy-500 text-white; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-cream-200; }
+  ::-webkit-scrollbar-thumb { @apply bg-navy-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-navy-400; }
+
+  input, textarea, select, button {
+    font-family: var(--font-cabinet);
+  }
+}
+
+/* ─── Components ────────────────────────────────────────────────── */
+@layer components {
+
+  /* Input */
+  .hs-input {
+    @apply w-full px-4 py-3 rounded-xl border border-cream-300 bg-white
+           text-ink-800 text-sm placeholder-ink-400
+           focus:outline-none focus:border-navy-500 focus:ring-2 focus:ring-navy-500/10
+           transition-all duration-150;
+    font-family: var(--font-cabinet);
+  }
+
+  .hs-label {
+    @apply block text-xs font-bold uppercase tracking-widest text-ink-500 mb-1.5;
+    letter-spacing: 0.08em;
+    font-size: 0.65rem;
+  }
+
+  /* Buttons */
+  .hs-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-sm
+           bg-navy-500 text-white px-5 py-2.5 rounded-xl
+           hover:bg-navy-600 active:scale-95 shadow-navy
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-all duration-200 select-none cursor-pointer;
+    font-family: var(--font-cabinet);
+  }
+
+  .hs-btn-green {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-sm
+           bg-emerald-500 text-white px-5 py-2.5 rounded-xl
+           hover:bg-emerald-600 active:scale-95 shadow-green
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-all duration-200 select-none cursor-pointer;
+    font-family: var(--font-cabinet);
+  }
+
+  .hs-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-sm
+           border border-cream-300 bg-white text-ink-700 px-5 py-2.5 rounded-xl
+           hover:border-navy-300 hover:text-navy-500 active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-all duration-200 select-none cursor-pointer;
+    font-family: var(--font-cabinet);
+  }
+
+  .hs-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-sm
+           text-ink-500 px-4 py-2 rounded-xl
+           hover:bg-cream-200 hover:text-ink-800 active:scale-95
+           transition-all duration-200 select-none cursor-pointer;
+    font-family: var(--font-cabinet);
+  }
+
+  /* Badge */
+  .hs-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border;
+    font-size: 0.7rem;
+    font-family: var(--font-cabinet);
+  }
+
+  /* Skill tags */
+  .skill-tag {
+    @apply inline-flex px-3 py-1 rounded-full text-xs font-medium border;
+    font-family: var(--font-cabinet);
+  }
+  .skill-strong { @apply skill-tag bg-emerald-50 text-emerald-700 border-emerald-200; }
+  .skill-weak   { @apply skill-tag bg-amber-50  text-amber-700  border-amber-200;   }
+  .skill-missing{ @apply skill-tag bg-red-50    text-red-600    border-red-200;     }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      theme('colors.cream.200') 25%,
+      theme('colors.cream.100') 50%,
+      theme('colors.cream.200') 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+
+  /* Glass */
+  .glass {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background-color: rgba(250, 248, 244, 0.90);
+  }
+}
+
+/* ─── Utilities ─────────────────────────────────────────────────── */
+@layer utilities {
+  .font-display { font-family: var(--font-playfair); }
+  .font-body    { font-family: var(--font-cabinet); }
+  .font-mono    { font-family: var(--font-jetbrains); }
+
+  .text-gradient-navy {
+    background: linear-gradient(135deg, #1e3a5f 0%, #162d4a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-green {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(30,58,95,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,58,95,0.04) 1px, transparent 1px);
+  }
+
+  .bg-grid-md { background-size: 32px 32px; }
+  .bg-grid-sm { background-size: 20px 20px; }
+
+  .bg-navy-gradient {
+    background: linear-gradient(135deg, #1e3a5f 0%, #0f2035 100%);
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+}
